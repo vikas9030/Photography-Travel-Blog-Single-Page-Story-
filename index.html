@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | The Visual Journey</title>
+    <!-- Fonts: Playfair Display (Serif) & Lato (Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & THEME ENGINE
+           ========================================= */
+        
+         :root {
+            /* Default: Normal Mode (Dark elegant theme) */
+            --bg-color: #1a1a1a;
+            --card-bg: #252525;
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0b0;
+            --accent-color: #e6b800;
+            /* Default: Dark Gold */
+            --nav-glass: rgba(26, 26, 26, 0.95);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        /* Light Mode Override */
+        
+        body.light-mode {
+            --bg-color: #ffffff;
+            --card-bg: #f4f4f4;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --nav-glass: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        /* Normal/Sepia Mode Override */
+        
+        body.normal-mode {
+            --bg-color: #f4f1ea;
+            /* Paper texture color */
+            --card-bg: #e8e4da;
+            --text-primary: #3e3b36;
+            --text-secondary: #6d6860;
+            --nav-glass: rgba(244, 241, 234, 0.95);
+            --border-color: rgba(62, 59, 54, 0.1);
+            --shadow: 0 10px 25px rgba(62, 59, 54, 0.15);
+        }
+        /* =========================================
+           2. GLOBAL STYLES
+           ========================================= */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        /* Animations Classes */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* =========================================
+           3. NAVIGATION
+           ========================================= */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: var(--nav-glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-color);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* Close Button inside Mobile Menu */
+        
+        .close-menu {
+            display: none;
+        }
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        
+        #hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=2021&q=80') no-repeat center/cover;
+            /* AI PATH: assets/images/hero-main.jpg */
+            filter: brightness(0.6);
+            z-index: -1;
+            animation: zoomLoop 20s infinite alternate;
+        }
+        
+        @keyframes zoomLoop {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s 0.5s forwards;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s 0.8s forwards;
+        }
+        
+        .btn-hero {
+            padding: 1rem 2.5rem;
+            border: 1px solid #fff;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            opacity: 0;
+            animation: fadeInUp 1s 1.1s forwards;
+        }
+        
+        .btn-hero:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #000;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+        /* =========================================
+           5. TRAVEL STORIES
+           ========================================= */
+        
+        #stories {
+            padding: 100px 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .section-title span {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+        
+        .story-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 100px;
+            gap: 5%;
+        }
+        
+        .story-container.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .story-img {
+            flex: 1;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+        }
+        
+        .story-img img {
+            transition: transform 0.5s ease;
+        }
+        
+        .story-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .story-text {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .story-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .story-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .read-more {
+            color: var(--accent-color);
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* =========================================
+           6. DESTINATIONS GALLERY (MASONRY)
+           ========================================= */
+        
+        #gallery {
+            padding: 100px 5%;
+            background: var(--card-bg);
+        }
+        
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 20px;
+        }
+        
+        .gallery-item {
+            margin-bottom: 20px;
+            break-inside: avoid;
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            border-radius: 5px;
+            transition: 0.4s;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.4s;
+            color: #fff;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        /* =========================================
+           7. GEAR SECTION
+           ========================================= */
+        
+        #gear {
+            padding: 100px 5%;
+        }
+        
+        .gear-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .gear-card {
+            background: var(--card-bg);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        
+        .gear-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+        
+        .gear-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .gear-img {
+            height: 150px;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+        /* =========================================
+           8. ABOUT & CONTACT
+           ========================================= */
+        
+        #about {
+            padding: 100px 5%;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            background: var(--card-bg);
+        }
+        
+        .about-img {
+            flex: 1;
+            height: 600px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        #contact {
+            padding: 100px 5%;
+        }
+        
+        .contact-wrapper {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: 'Lato';
+        }
+        
+        .contact-form button {
+            padding: 15px;
+            background: var(--accent-color);
+            border: none;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .map-container {
+            flex: 1;
+            height: 400px;
+            background: #333;
+            position: relative;
+        }
+        
+        .map-overlay {
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80') center/cover;
+            /* AI PATH: assets/images/map-preview.jpg */
+            filter: grayscale(100%);
+        }
+        /* =========================================
+           9. FOOTER
+           ========================================= */
+        
+        footer {
+            background: #111;
+            color: #888;
+            padding: 50px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #333;
+        }
+        
+        .socials a {
+            margin-left: 20px;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        
+        .socials a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 20px;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+        }
+        /* =========================================
+           10. FLOATING SETTINGS BUTTON (FAB)
+           ========================================= */
+        
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+        
+        .fab-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .fab-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .fab-menu {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 250px;
+            background: var(--nav-glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .fab-container.active .fab-menu {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        
+        .fab-section h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        
+        .palette-grid {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .color-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        
+        .color-circle:hover {
+            transform: scale(1.2);
+        }
+        
+        .mode-grid {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .mode-btn {
+            flex: 1;
+            padding: 8px;
+            font-size: 0.8rem;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .mode-btn:hover {
+            border-color: var(--accent-color);
+        }
+        /* =========================================
+           11. MOBILE RESPONSIVENESS
+           ========================================= */
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                width: 80%;
+                background: var(--bg-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transform: translateX(100%);
+                transition: 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+                border-left: 1px solid var(--border-color);
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+                z-index: 1001;
+                /* Above everything */
+            }
+            .nav-links.active {
+                transform: translateX(0);
+            }
+            .nav-links a {
+                font-size: 1.5rem;
+                margin: 15px 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            /* Close Button Logic */
+            .close-menu {
+                display: block;
+                position: absolute;
+                top: 30px;
+                right: 30px;
+                font-size: 2rem;
+                color: var(--text-primary);
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            .close-menu:hover {
+                color: var(--accent-color);
+                transform: rotate(90deg);
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .story-container,
+            .story-container.reverse {
+                flex-direction: column;
+            }
+            .story-img {
+                width: 100%;
+                height: 300px;
+                margin-bottom: 20px;
+            }
+            .gallery-grid {
+                column-count: 1;
+            }
+            #about,
+            .contact-wrapper {
+                flex-direction: column;
+            }
+            .about-img {
+                width: 100%;
+                height: 400px;
+            }
+            .map-container {
+                height: 250px;
+            }
+            footer {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+            .socials a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body class="normal-mode">
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">LUMINA<span>.</span></div>
+        <div class="nav-links" id="navLinks">
+            <!-- Close Button for Mobile -->
+            <div class="close-menu" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </div>
+
+            <!-- Links -->
+            <a href="#hero" onclick="toggleMenu()">Home</a>
+            <a href="#stories" onclick="toggleMenu()">Stories</a>
+            <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+            <a href="#gear" onclick="toggleMenu()">Gear</a>
+            <a href="#about" onclick="toggleMenu()">About</a>
+            <a href="#contact" onclick="toggleMenu()">Contact</a>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Chasing Horizons</h1>
+            <p>A visual diary of the world's unseen corners</p>
+            <a href="#stories" class="btn-hero">Start The Journey</a>
+        </div>
+    </section>
+
+    <!-- Travel Stories -->
+    <section id="stories">
+        <div class="section-title reveal">
+            <h2>The <span>Journal</span></h2>
+            <p>Curated stories from my latest expeditions.</p>
+        </div>
+
+        <!-- Story 1 -->
+        <div class="story-container reveal">
+            <div class="story-img">
+                <!-- AI Path: assets/images/kyoto-rain.jpg -->
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Kyoto Streets">
+            </div>
+            <div class="story-text">
+                <h3>Neon Reflections</h3>
+                <p>Tokyo isn't just a city; it's a living organism made of light. Wandering through Shinjuku in the rain offered a perspective rarely seen—where the asphalt mirrors the neon soul of the city.</p>
+                <div class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></div>
+            </div>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="story-container reverse reveal">
+            <div class="story-img">
+                <!-- AI Path: assets/images/iceland-ice.jpg -->
+                <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Iceland Landscape">
+            </div>
+            <div class="story-text">
+                <h3>Silence of the North</h3>
+                <p>The wind in Iceland carries a distinct silence. Standing before the great glaciers, one feels incredibly small. The blue hues of the ice contrast sharply with the black volcanic sand.</p>
+                <div class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></div>
+            </div>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="story-container reveal">
+            <div class="story-img">
+                <!-- AI Path: assets/images/sahara-dunes.jpg -->
+                <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Desert Dunes">
+            </div>
+            <div class="story-text">
+                <h3>Golden Hour Sands</h3>
+                <p>The Sahara changes color every minute as the sun sets. From blinding white to deep ochre, capturing the texture of shifting sands was a challenge of light and shadow.</p>
+                <div class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Gallery -->
+    <section id="gallery">
+        <div class="section-title reveal">
+            <h2>Visual <span>Gallery</span></h2>
+            <p>Moments frozen in time.</p>
+        </div>
+        <div class="gallery-grid">
+            <!-- Images below represent AI generated placeholders -->
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500" alt="Travel">
+                <div class="gallery-overlay">
+                    <h4>Mountain</h4>
+                    <p>Alps, Swiss</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500" alt="Travel">
+                <div class="gallery-overlay">
+                    <h4>Lake</h4>
+                    <p>Canada</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500" alt="Travel">
+                <div class="gallery-overlay">
+                    <h4>Forest</h4>
+                    <p>Amazon</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=500" alt="Travel">
+                <div class="gallery-overlay">
+                    <h4>Autumn</h4>
+                    <p>Vermont</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500" alt="Travel">
+                <div class="gallery-overlay">
+                    <h4>Beach</h4>
+                    <p>Maldives</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=500" alt="Travel">
+                <div class="gallery-overlay">
+                    <h4>Valley</h4>
+                    <p>Yosemite</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gear Section -->
+    <section id="gear">
+        <div class="section-title reveal">
+            <h2>My <span>Gear</span></h2>
+            <p>The tools behind the art.</p>
+        </div>
+        <div class="gear-grid">
+            <div class="gear-card reveal">
+                <div class="gear-icon"><i class="fas fa-camera"></i></div>
+                <h4>Main Body</h4>
+                <p>Sony Alpha A7R IV</p>
+            </div>
+            <div class="gear-card reveal">
+                <div class="gear-icon"><i class="fas fa-circle-notch"></i></div>
+                <h4>Wide Lens</h4>
+                <p>16-35mm f/2.8 GM</p>
+            </div>
+            <div class="gear-card reveal">
+                <div class="gear-icon"><i class="fas fa-plane"></i></div>
+                <h4>Drone</h4>
+                <p>DJI Mavic 3 Cine</p>
+            </div>
+            <div class="gear-card reveal">
+                <div class="gear-icon"><i class="fas fa-laptop"></i></div>
+                <h4>Edit Station</h4>
+                <p>MacBook Pro M2</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-img reveal">
+            <!-- AI Path: assets/images/photographer-portrait.jpg -->
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Photographer silhouette against a sunset">
+        </div>
+        <div class="about-text reveal">
+            <h2>Behind the <span>Lens</span></h2>
+            <br>
+            <p>Hello, I'm a visual storyteller based in the Pacific Northwest. My passion lies in capturing the raw, unfiltered beauty of our planet. From the bustling streets of Asia to the quiet peaks of the Andes, I strive to document the world as it
+                is.
+            </p>
+            <br>
+            <p>This blog is a collection of my journey, a portfolio of my work, and a testament to the beauty that surrounds us.</p>
+            <br>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Signature_sample.svg" style="height: 50px; width: auto; filter: invert(0.5);" alt="Signature">
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-title reveal">
+            <h2>Get in <span>Touch</span></h2>
+        </div>
+        <div class="contact-wrapper reveal">
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Your Email">
+                <textarea rows="5" placeholder="Message"></textarea>
+                <button type="button">Send Message</button>
+            </form>
+            <div class="map-container">
+                <div class="map-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>About Lumina</h4>
+                <p>A visual diary of the world's unseen corners, capturing the raw, unfiltered beauty of our planet.</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-behance"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#stories">Stories</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Join the Journey</h4>
+                <p>Subscribe to get the latest stories and photos directly in your inbox.</p>
+                <form class="contact-form" style="gap: 10px;">
+                    <input type="email" placeholder="Your Email">
+                    <button type="button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2023 Lumina Photography. All Rights Reserved.</div>
+    </footer>
+
+    <!-- FLOATING THEME CONTROLLER -->
+    <div class="fab-container" id="fabContainer">
+        <div class="fab-menu">
+            <div class="fab-section">
+                <h4>Palettes</h4>
+                <div class="palette-grid">
+                    <div class="color-circle" style="background: #e6b800;" onclick="setAccent('#e6b800')"></div>
+                    <!-- Dark Gold -->
+                    <div class="color-circle" style="background: #ff6b6b;" onclick="setAccent('#ff6b6b')"></div>
+                    <!-- Warm Sunset -->
+                    <div class="color-circle" style="background: #4ecdc4;" onclick="setAccent('#4ecdc4')"></div>
+                    <!-- Cool Ocean -->
+                    <div class="color-circle" style="background: #95a5a6;" onclick="setAccent('#95a5a6')"></div>
+                    <!-- B&W -->
+                    <div class="color-circle" style="background: #2ecc71;" onclick="setAccent('#2ecc71')"></div>
+                    <!-- Nature Green -->
+                </div>
+            </div>
+            <div class="fab-section">
+                <h4>Modes</h4>
+                <div class="mode-grid">
+                    <div class="mode-btn" onclick="setMode('light-mode')"><i class="fas fa-sun"></i> Light</div>
+                    <div class="mode-btn" onclick="setMode('normal-mode')"><i class="fas fa-book"></i> Normal</div>
+                    <div class="mode-btn" onclick="setMode('dark-mode')"><i class="fas fa-moon"></i> Dark</div>
+                </div>
+            </div>
+        </div>
+        <div class="fab-btn" onclick="toggleFab()">
+            <i class="fas fa-cog"></i>
+        </div>
+    </div>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        // 2. Intersection Observer for Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // 3. Floating Button Logic
+        function toggleFab() {
+            document.getElementById('fabContainer').classList.toggle('active');
+        }
+
+        // 4. Theme & Mode Logic
+        function setAccent(color) {
+            document.documentElement.style.setProperty('--accent-color', color);
+        }
+
+        function setMode(modeName) {
+            document.body.className = modeName;
+        }
+
+        // Close menus when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.fab-container')) {
+                document.getElementById('fabContainer').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
